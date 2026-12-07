@@ -13,7 +13,7 @@
     <nav class="nav no-print" id="mainNav">
         <div class="nav-inner">
             <a href="index.html" class="nav-brand">
-                <div class="nav-brand-icon">K</div>
+                <div class="nav-brand-icon">ICT</div>
                 <span class="nav-brand-text">ICT Teaching Resources</span>
             </a>
             <button class="nav-mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">
@@ -47,7 +47,7 @@
         <div class="section-inner">
             <div class="section-header">
                 <span class="section-eyebrow">Downloads</span>
-                <h2 class="section-title">27 PDFs, everything you need</h2>
+                <h2 class="section-title"><span id="pdfCount"></span> PDFs, everything you need</h2>
             </div>
 
             <!-- Filter tabs -->
@@ -58,6 +58,7 @@
                 <button class="filter-tab" data-filter="lessons">Lesson Plans</button>
                 <button class="filter-tab" data-filter="assessment">Assessments &amp; Keys</button>
                 <button class="filter-tab" data-filter="lab">Lab Manuals</button>
+                <button class="filter-tab" data-filter="notes">Student Notes</button>
             </div>
 
             <div class="download-grid" id="downloadGrid">
@@ -460,6 +461,15 @@
                     item.style.display = (f === 'all' || item.dataset.cat === f) ? '' : 'none';
                 });
             });
+        });
+    </script>
+
+    <script>
+        // Keep the headline count in sync with the cards actually in the grid.
+        document.addEventListener('DOMContentLoaded', () => {
+            const count = document.querySelectorAll('#downloadGrid .download-item').length;
+            const label = document.getElementById('pdfCount');
+            if (label) label.textContent = count;
         });
     </script>
 </body>
